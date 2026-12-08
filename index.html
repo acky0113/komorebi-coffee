@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>こもれび珈琲｜住宅街の自家焙煎カフェ</title>
+  <meta name="description" content="駅から徒歩5分、住宅街にある自家焙煎カフェ「こもれび珈琲」。ハンドドリップコーヒーと手作りケーキ、モーニングをご用意しています。※自主制作の架空店舗サイトです。">
+
+  <!-- フォント（見出し：明朝／本文：ゴシック） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700&family=Noto+Serif+JP:wght@500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <!-- ===== ヘッダー ===== -->
+  <header class="header">
+    <div class="header__inner">
+      <a href="#top" class="header__logo">こもれび珈琲</a>
+
+      <button class="header__menu-btn" type="button" aria-expanded="false" aria-controls="global-nav">
+        <span class="header__menu-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">メニューを開く</span>
+      </button>
+
+      <nav class="nav" id="global-nav" aria-label="ページ内メニュー">
+        <ul class="nav__list">
+          <li><a href="#concept">こだわり</a></li>
+          <li><a href="#menu">メニュー</a></li>
+          <li><a href="#space">店内の様子</a></li>
+          <li><a href="#takeout">テイクアウト・貸切</a></li>
+          <li><a href="#access">アクセス</a></li>
+          <li><a href="#contact">お問い合わせ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ===== ファーストビュー ===== -->
+    <section class="hero">
+      <img class="hero__img" src="images/hero.jpg" alt="木漏れ日が差し込む店内のカウンター席" width="1536" height="1024">
+      <div class="hero__content">
+        <h1 class="hero__title">
+          <span class="hero__catch">木漏れ日のなかで、<br>いつもの一杯を。</span>
+          <span class="hero__name">こもれび珈琲</span>
+        </h1>
+      </div>
+    </section>
+
+    <!-- ===== 営業情報バー（5秒以内に営業時間がわかるように） ===== -->
+    <section class="info-bar" aria-label="営業情報">
+      <dl class="info-bar__list">
+        <div class="info-bar__item">
+          <dt>営業時間</dt>
+          <dd>8:00〜18:00<small>（L.O. 17:30）</small></dd>
+        </div>
+        <div class="info-bar__item">
+          <dt>定休日</dt>
+          <dd>水曜日・第3木曜日</dd>
+        </div>
+      </dl>
+      <a href="#access" class="btn btn--primary">アクセスを見る</a>
+    </section>
+
+    <!-- ===== こだわり ===== -->
+    <section class="section" id="concept">
+      <div class="section__inner">
+        <h2 class="section-title">
+          <span class="section-title__en">Concept</span>
+          こもれび珈琲のこだわり
+        </h2>
+
+        <div class="concept">
+          <article class="concept__item">
+            <img class="concept__img" src="images/concept-roast.jpg" alt="焙煎機から出したばかりのコーヒー豆" width="1448" height="1086" loading="lazy">
+            <div class="concept__body">
+              <h3 class="concept__title">週2回、お店で少しずつ焙煎</h3>
+              <p>豆は週に2回、店内の焙煎機で少量ずつ焙いています。一度に焙く量を少なくすることで、いちばん香りのいい時期の豆だけをお出しできます。</p>
+            </div>
+          </article>
+
+          <article class="concept__item">
+            <img class="concept__img" src="images/concept-cake.jpg" alt="お皿にのったベイクドチーズケーキ" width="1448" height="1086" loading="lazy">
+            <div class="concept__body">
+              <h3 class="concept__title">ケーキはすべて店主の手作り</h3>
+              <p>チーズケーキも季節のタルトも、毎朝お店で焼いています。旬の果物を使うので、季節ごとに少しずつ顔ぶれが変わります。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== メニュー ===== -->
+    <section class="section section--white" id="menu">
+      <div class="section__inner">
+        <h2 class="section-title">
+          <span class="section-title__en">Menu</span>
+          メニュー
+        </h2>
+
+        <!-- おすすめメニュー（写真付き） -->
+        <div class="menu-pick">
+          <img class="menu-pick__img" src="images/menu-morning.jpg" alt="トーストとゆで卵、コーヒーが並んだモーニングセット" width="1448" height="1086" loading="lazy">
+          <div class="menu-pick__body">
+            <p class="menu-pick__label">おすすめ</p>
+            <h3 class="menu-pick__title">モーニングセット</h3>
+            <p class="menu-pick__price">650円</p>
+            <p class="menu-pick__text">トーストとゆで卵に、ドリンクがついたセットです。朝8時から10時30分まで。お散歩ついでの、休日の朝ごはんにどうぞ。</p>
+          </div>
+        </div>
+
+        <div class="menu">
+          <div class="menu__category">
+            <h3 class="menu__heading">ドリンク</h3>
+            <ul class="menu__list">
+              <li class="menu__item">
+                <span class="menu__name">本日のハンドドリップ</span>
+                <span class="menu__price">550円</span>
+              </li>
+              <li class="menu__item">
+                <span class="menu__name">カフェラテ</span>
+                <span class="menu__price">600円</span>
+              </li>
+              <li class="menu__item">
+                <span class="menu__name">自家製レモネード</span>
+                <span class="menu__price">550円</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="menu__category">
+            <h3 class="menu__heading">フード</h3>
+            <ul class="menu__list">
+              <li class="menu__item">
+                <span class="menu__name">
+                  モーニングセット
+                  <small class="menu__note">トースト・ゆで卵・ドリンク／8:00〜10:30</small>
+                </span>
+                <span class="menu__price">650円</span>
+              </li>
+              <li class="menu__item">
+                <span class="menu__name">季節のサンドイッチ</span>
+                <span class="menu__price">900円</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="menu__category">
+            <h3 class="menu__heading">スイーツ</h3>
+            <ul class="menu__list">
+              <li class="menu__item">
+                <span class="menu__name">ベイクドチーズケーキ</span>
+                <span class="menu__price">500円</span>
+              </li>
+              <li class="menu__item">
+                <span class="menu__name">季節のタルト</span>
+                <span class="menu__price">580円</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="menu__category">
+            <h3 class="menu__heading">キッズ</h3>
+            <ul class="menu__list">
+              <li class="menu__item">
+                <span class="menu__name">りんごジュース</span>
+                <span class="menu__price">300円</span>
+              </li>
+              <li class="menu__item">
+                <span class="menu__name">
+                  キッズプレート
+                  <small class="menu__note">トースト・フルーツ／平日限定</small>
+                </span>
+                <span class="menu__price">400円</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="menu__tax">価格はすべて税込です。</p>
+      </div>
+    </section>
+
+    <!-- ===== 店内の様子 ===== -->
+    <section class="section" id="space">
+      <div class="section__inner">
+        <h2 class="section-title">
+          <span class="section-title__en">Space</span>
+          店内の様子
+        </h2>
+
+        <div class="space__gallery">
+          <figure class="space__photo">
+            <img src="images/space-1.jpg" alt="窓から木漏れ日が差し込むテーブル席" width="1448" height="1086" loading="lazy">
+            <figcaption>窓際のテーブル席</figcaption>
+          </figure>
+          <figure class="space__photo">
+            <img src="images/space-2.jpg" alt="ノートパソコンが置かれたコンセント付きのカウンター席" width="1448" height="1086" loading="lazy">
+            <figcaption>電源のあるカウンター席</figcaption>
+          </figure>
+          <figure class="space__photo">
+            <img src="images/space-3.jpg" alt="ベビーカーでも通れる広さの入口" width="1448" height="1086" loading="lazy">
+            <figcaption>ゆったりした入口</figcaption>
+          </figure>
+          <figure class="space__photo">
+            <img src="images/space-4.jpg" alt="ハンドドリップでコーヒーを淹れている手元" width="1448" height="1086" loading="lazy">
+            <figcaption>一杯ずつハンドドリップ</figcaption>
+          </figure>
+        </div>
+
+        <ul class="space__features">
+          <li class="space__feature">
+            <span class="space__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg>
+            </span>
+            <div>
+              <p class="space__feature-title">Wi-Fi無料</p>
+              <p class="space__feature-text">お仕事や勉強にもご利用いただけます。</p>
+            </div>
+          </li>
+          <li class="space__feature">
+            <span class="space__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"/></svg>
+            </span>
+            <div>
+              <p class="space__feature-title">電源あり（カウンター4席）</p>
+              <p class="space__feature-text">コンセントはカウンター席のみです。</p>
+            </div>
+          </li>
+          <li class="space__feature">
+            <span class="space__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M3 5h3l1.5 8H19"/><path d="M12 3a7 7 0 0 1 7 7h-7z"/><circle cx="9" cy="19" r="2"/><circle cx="17" cy="19" r="2"/></svg>
+            </span>
+            <div>
+              <p class="space__feature-title">ベビーカーOK</p>
+              <p class="space__feature-text">店内に2台まで置けます。入口に小さな段差が1段あります（お手伝いします）。</p>
+            </div>
+          </li>
+          <li class="space__feature">
+            <span class="space__icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </span>
+            <div>
+              <p class="space__feature-title">土日の混雑時は90分制</p>
+              <p class="space__feature-text">土日の11:00〜15:00は、お席のご利用を90分までとさせていただいています。</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== テイクアウト・貸切 ===== -->
+    <section class="section section--white" id="takeout">
+      <div class="section__inner">
+        <h2 class="section-title">
+          <span class="section-title__en">Takeout &amp; Private</span>
+          テイクアウト・貸切
+        </h2>
+
+        <div class="plans">
+          <article class="plan">
+            <h3 class="plan__title">テイクアウト</h3>
+            <p class="plan__lead">焼き菓子はその場でお持ち帰りいただけます。ホールケーキはご予約制です。</p>
+            <dl class="plan__details">
+              <div>
+                <dt>ホールケーキ</dt>
+                <dd>ベイクドチーズケーキ（15cm）3,200円</dd>
+              </div>
+              <div>
+                <dt>ご予約</dt>
+                <dd>受け取り日の3日前まで</dd>
+              </div>
+              <div>
+                <dt>受け取り</dt>
+                <dd>10:00〜17:00</dd>
+              </div>
+            </dl>
+            <a href="#contact" class="btn btn--primary plan__btn" data-inquiry="takeout">ケーキの予約を相談する</a>
+          </article>
+
+          <article class="plan">
+            <h3 class="plan__title">貸切</h3>
+            <p class="plan__lead">少人数のお祝いや集まりに、営業後のお店を貸切でご利用いただけます。</p>
+            <dl class="plan__details">
+              <div>
+                <dt>日時</dt>
+                <dd>平日18:30〜21:00（定休日を除く）</dd>
+              </div>
+              <div>
+                <dt>人数</dt>
+                <dd>10〜18名</dd>
+              </div>
+              <div>
+                <dt>料金</dt>
+                <dd>1名2,500円〜（ドリンク・軽食付き）</dd>
+              </div>
+            </dl>
+            <p class="plan__note">内容はご予算に合わせてご相談ください。</p>
+            <a href="#contact" class="btn btn--primary plan__btn" data-inquiry="private">貸切を相談する</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== アクセス ===== -->
+    <section class="section" id="access">
+      <div class="section__inner">
+        <h2 class="section-title">
+          <span class="section-title__en">Access</span>
+          店舗情報・アクセス
+        </h2>
+
+        <div class="access">
+          <dl class="access__info">
+            <div>
+              <dt>住所</dt>
+              <dd>大阪府こもれび市木漏町1-2-3<small>駅から徒歩5分</small></dd>
+            </div>
+            <div>
+              <dt>営業時間</dt>
+              <dd>8:00〜18:00（L.O. 17:30）<small>モーニングは8:00〜10:30</small></dd>
+            </div>
+            <div>
+              <dt>定休日</dt>
+              <dd>水曜日・第3木曜日<small>臨時休業はInstagramでお知らせします</small></dd>
+            </div>
+            <div>
+              <dt>電話</dt>
+              <dd><a href="tel:0600000000">06-0000-0000</a><small>12:00〜14:00は混み合うため、お電話に出られないことがあります</small></dd>
+            </div>
+            <div>
+              <dt>駐車場</dt>
+              <dd>なし<small>近くにコインパーキングがあります</small></dd>
+            </div>
+            <div>
+              <dt>席数</dt>
+              <dd>18席（カウンター6・テーブル12）</dd>
+            </div>
+          </dl>
+
+          <div class="access__map">
+            <iframe src="https://www.google.com/maps?q=%E5%A4%A7%E9%98%AA%E9%A7%85&amp;z=16&amp;output=embed" title="こもれび珈琲周辺の地図（仮の位置）" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <p class="access__map-note">※地図は仮の位置です。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== お問い合わせ ===== -->
+    <section class="section section--white" id="contact">
+      <div class="section__inner section__inner--narrow">
+        <h2 class="section-title">
+          <span class="section-title__en">Contact</span>
+          お問い合わせ
+        </h2>
+
+        <p class="contact__lead">ケーキのテイクアウト予約や貸切のご相談は、こちらのフォームからお送りください。2〜3日以内にメールでご返信します。</p>
+        <p class="contact__notice"><strong>送信だけではご予約は確定しません。</strong>お店からの返信メールをもって確定となります。</p>
+
+        <form class="form" id="contact-form" novalidate>
+          <div class="form__field">
+            <label for="name" class="form__label">お名前<span class="form__badge">必須</span></label>
+            <input type="text" id="name" name="name" class="form__input" autocomplete="name" required aria-describedby="name-error">
+            <p class="form__error" id="name-error"></p>
+          </div>
+
+          <div class="form__field">
+            <label for="email" class="form__label">メールアドレス<span class="form__badge">必須</span></label>
+            <input type="email" id="email" name="email" class="form__input" autocomplete="email" inputmode="email" required aria-describedby="email-error">
+            <p class="form__error" id="email-error"></p>
+          </div>
+
+          <div class="form__field">
+            <label for="tel" class="form__label">電話番号<span class="form__badge form__badge--optional">任意</span></label>
+            <input type="tel" id="tel" name="tel" class="form__input" autocomplete="tel" placeholder="例：090-1234-5678" aria-describedby="tel-error">
+            <p class="form__error" id="tel-error"></p>
+          </div>
+
+          <fieldset class="form__field form__fieldset" aria-describedby="type-error">
+            <legend class="form__label">お問い合わせの種別<span class="form__badge">必須</span></legend>
+            <div class="form__radios">
+              <label class="form__radio"><input type="radio" name="type" value="takeout" required>テイクアウト予約</label>
+              <label class="form__radio"><input type="radio" name="type" value="private" required>貸切相談</label>
+              <label class="form__radio"><input type="radio" name="type" value="other" required>その他</label>
+            </div>
+            <p class="form__error" id="type-error"></p>
+          </fieldset>
+
+          <div class="form__field">
+            <label for="date" class="form__label">希望日<span class="form__badge form__badge--optional" id="date-badge">任意</span></label>
+            <input type="date" id="date" name="date" class="form__input" aria-describedby="date-hint date-error">
+            <p class="form__hint" id="date-hint">テイクアウト予約・貸切相談の場合は必須です。ホールケーキは受け取り日の3日前までにご予約ください。</p>
+            <p class="form__error" id="date-error"></p>
+          </div>
+
+          <div class="form__field">
+            <label for="message" class="form__label">お問い合わせ内容<span class="form__badge">必須</span></label>
+            <textarea id="message" name="message" class="form__input form__textarea" rows="6" required placeholder="例：12月20日の14時ごろに、チーズケーキのホールを1つ受け取りたいです。" aria-describedby="message-error"></textarea>
+            <p class="form__error" id="message-error"></p>
+          </div>
+
+          <p class="form__privacy">いただいた個人情報は、お問い合わせへの返信のためだけに使用します。</p>
+
+          <button type="submit" class="btn btn--primary form__submit">送信する</button>
+        </form>
+
+        <!-- 送信完了メッセージ（送信後に表示） -->
+        <div class="form-complete" id="form-complete" tabindex="-1" hidden>
+          <p class="form-complete__title">お問い合わせありがとうございます</p>
+          <p>内容を確認のうえ、2〜3日以内にメールでご返信します。ご予約・貸切は、お店からの返信をもって確定となります。</p>
+          <p class="form-complete__demo">※このサイトはデモのため、実際には送信されていません。</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== フッター ===== -->
+  <footer class="footer">
+    <p class="footer__logo">こもれび珈琲</p>
+    <p class="footer__address">大阪府こもれび市木漏町1-2-3</p>
+    <a class="footer__sns" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram　@komorebi_coffee_dummy</a>
+    <p class="footer__note">このサイトは自主制作の架空店舗サイトです。<br>掲載している画像はAI生成のイメージです。</p>
+    <p class="footer__copy"><small>&copy; 2026 こもれび珈琲</small></p>
+  </footer>
+
+  <!-- ===== スマホ用の固定ボタン ===== -->
+  <div class="fixed-cta">
+    <a href="tel:0600000000" class="fixed-cta__btn">電話する</a>
+    <a href="#access" class="fixed-cta__btn fixed-cta__btn--primary">アクセス</a>
+  </div>
+
+</body>
+</html>

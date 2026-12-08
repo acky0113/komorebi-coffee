@@ -1,0 +1,1016 @@
+/* =========================================
+   1. デザインの基本ルール（CSS変数）
+   色や余白はここで一括管理する
+   ========================================= */
+:root {
+  --color-bg: #f7f3ec;        /* 生成り：ベース */
+  --color-bg-sub: #ede5d8;    /* 少し濃いベージュ：線や区切り */
+  --color-text: #3b2f2a;      /* こげ茶：文字 */
+  --color-text-sub: #6b5d55;  /* 薄いこげ茶：補足の文字 */
+  --color-accent: #3f5a3c;    /* 深緑：ボタンなど */
+  --color-white: #fff;        /* ボタンの文字など */
+  --color-surface: #fffdf8;   /* 温かい白：白背景のセクションやカード */
+
+  --font-base: "Noto Sans JP", sans-serif;
+  --font-heading: "Noto Serif JP", serif;
+
+  --header-height: 60px;
+  --space-s: 8px;
+  --space-m: 16px;
+  --space-l: 32px;
+  --space-xl: 64px;
+  --content-width: 1080px;
+}
+
+/* =========================================
+   2. リセット・基本設定
+   ========================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height); /* 固定ヘッダーに見出しが隠れないように */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-base);
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+h1, h2, h3, p, dl, dd {
+  margin: 0;
+}
+
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+/* 画面には見せず、読み上げソフトにだけ伝える文字 */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* =========================================
+   3. ボタン
+   ========================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px; /* 指で押しやすい高さ */
+  padding: 0 var(--space-l);
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.btn--primary {
+  background-color: var(--color-accent);
+  color: var(--color-white);
+}
+
+.btn--primary:hover {
+  opacity: 0.85;
+}
+
+/* =========================================
+   4. ヘッダー
+   ========================================= */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background-color: rgba(247, 243, 236, 0.95);
+  border-bottom: 1px solid var(--color-bg-sub);
+}
+
+.header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--content-width);
+  height: var(--header-height);
+  margin: 0 auto;
+  padding: 0 var(--space-m);
+}
+
+.header__logo {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+
+/* ハンバーガーボタン（三本線） */
+.header__menu-btn {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.header__menu-icon,
+.header__menu-icon::before,
+.header__menu-icon::after {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 2px;
+  background-color: var(--color-text);
+  transition: transform 0.3s, background-color 0.3s;
+}
+
+.header__menu-icon {
+  top: 23px;
+  left: 12px;
+}
+
+.header__menu-icon::before {
+  top: -8px;
+  left: 0;
+}
+
+.header__menu-icon::after {
+  top: 8px;
+  left: 0;
+}
+
+/* 開いているときは「×」の形にする */
+.header__menu-btn[aria-expanded="true"] .header__menu-icon {
+  background-color: transparent;
+}
+
+.header__menu-btn[aria-expanded="true"] .header__menu-icon::before {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.header__menu-btn[aria-expanded="true"] .header__menu-icon::after {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* スマホ：メニューはボタンで開くまで隠す */
+.nav {
+  display: none;
+  position: absolute;
+  top: var(--header-height);
+  left: 0;
+  right: 0;
+  background-color: var(--color-bg);
+  border-bottom: 1px solid var(--color-bg-sub);
+}
+
+.nav.is-open {
+  display: block;
+}
+
+.nav__list a {
+  display: block;
+  padding: var(--space-m);
+  border-top: 1px solid var(--color-bg-sub);
+  text-decoration: none;
+}
+
+/* =========================================
+   5. ファーストビュー
+   ========================================= */
+.hero {
+  position: relative;
+  height: 70svh; /* 全画面にせず、下の営業情報が少し見えるように */
+  min-height: 420px;
+  margin-top: var(--header-height);
+  background-color: var(--color-bg-sub); /* 画像が読み込めないときの色 */
+}
+
+.hero__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 文字を読みやすくするため、写真の下側を少し暗くする */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(40, 30, 25, 0.55), rgba(40, 30, 25, 0) 60%);
+}
+
+.hero__content {
+  position: absolute;
+  left: var(--space-m);
+  right: var(--space-m);
+  bottom: 56px;
+  z-index: 1;
+  color: var(--color-white);
+  text-shadow: 0 2px 12px rgba(30, 22, 18, 0.5); /* 明るい写真の上でも文字が読めるように */
+}
+
+.hero__catch {
+  display: block;
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.05em;
+}
+
+.hero__name {
+  display: block;
+  margin-top: var(--space-s);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+}
+
+/* =========================================
+   6. 営業情報バー
+   ========================================= */
+.info-bar {
+  position: relative;
+  z-index: 2;
+  margin: calc(var(--space-l) * -1) var(--space-m) 0; /* 写真に少し重ねる */
+  padding: var(--space-l) var(--space-m);
+  border-radius: 12px;
+  background-color: var(--color-surface);
+  box-shadow: 0 4px 16px rgba(59, 47, 42, 0.08);
+  text-align: center;
+}
+
+.info-bar__list {
+  display: grid;
+  gap: var(--space-m);
+  margin-bottom: var(--space-l);
+}
+
+.info-bar__item dt {
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: var(--color-text-sub);
+}
+
+.info-bar__item dd {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.info-bar__item small {
+  font-size: 13px;
+  font-weight: 400;
+}
+
+/* =========================================
+   7. セクション共通
+   ========================================= */
+.section {
+  padding: var(--space-xl) var(--space-m);
+}
+
+.section--white {
+  background-color: var(--color-surface);
+}
+
+.section__inner {
+  max-width: var(--content-width);
+  margin: 0 auto;
+}
+
+.section-title {
+  margin-bottom: var(--space-l);
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+/* 見出しの上の小さな英字 */
+.section-title__en {
+  display: block;
+  font-family: var(--font-base);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+/* =========================================
+   8. こだわり
+   ========================================= */
+.concept {
+  display: grid;
+  gap: var(--space-xl);
+}
+
+.concept__img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+  background-color: var(--color-bg-sub); /* 画像が読み込めないときの色 */
+}
+
+.concept__body {
+  margin-top: var(--space-m);
+}
+
+.concept__title {
+  margin-bottom: var(--space-s);
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 500;
+}
+
+/* =========================================
+   9. メニュー
+   ========================================= */
+/* おすすめメニュー */
+.menu-pick {
+  display: grid;
+  margin-bottom: var(--space-xl);
+  overflow: hidden; /* 写真の角も丸くする */
+  border-radius: 12px;
+  background-color: var(--color-bg);
+}
+
+.menu-pick__img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background-color: var(--color-bg-sub);
+}
+
+.menu-pick__body {
+  padding: var(--space-l) var(--space-m);
+}
+
+.menu-pick__label {
+  display: inline-block;
+  margin-bottom: var(--space-s);
+  padding: 0 12px;
+  border-radius: 999px;
+  background-color: var(--color-accent);
+  color: var(--color-white);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.menu-pick__title {
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.menu-pick__price {
+  margin-bottom: var(--space-s);
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.menu {
+  display: grid;
+  gap: var(--space-l);
+}
+
+.menu__heading {
+  margin-bottom: var(--space-s);
+  padding-bottom: var(--space-s);
+  border-bottom: 2px solid var(--color-accent);
+  font-size: 18px;
+}
+
+.menu__item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-m);
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--color-bg-sub);
+}
+
+.menu__note {
+  display: block;
+  font-size: 13px;
+  color: var(--color-text-sub);
+}
+
+.menu__price {
+  flex-shrink: 0; /* 品名が長くても価格は折り返さない */
+  font-weight: 700;
+}
+
+.menu__tax {
+  margin-top: var(--space-l);
+  font-size: 13px;
+  color: var(--color-text-sub);
+  text-align: right;
+}
+
+/* =========================================
+   10. 店内の様子
+   ========================================= */
+.space__gallery {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.space__photo {
+  margin: 0;
+}
+
+.space__photo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 8px;
+  background-color: var(--color-bg-sub);
+}
+
+.space__photo figcaption {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--color-text-sub);
+}
+
+.space__features {
+  display: grid;
+  gap: 12px;
+  margin-top: var(--space-xl);
+}
+
+.space__feature {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-m);
+  padding: var(--space-m);
+  border-radius: 12px;
+  background-color: var(--color-surface);
+}
+
+/* アイコンを入れる丸 */
+.space__icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--color-bg);
+  color: var(--color-accent);
+}
+
+.space__icon svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor; /* 親の color（深緑）を線の色に使う */
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.space__feature-title {
+  font-weight: 700;
+}
+
+.space__feature-text {
+  font-size: 14px;
+  color: var(--color-text-sub);
+}
+
+/* =========================================
+   11. テイクアウト・貸切
+   ========================================= */
+.plans {
+  display: grid;
+  gap: var(--space-l);
+}
+
+.plan {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-l) var(--space-m);
+  border-radius: 12px;
+  background-color: var(--color-bg);
+}
+
+.plan__title {
+  margin-bottom: var(--space-s);
+  font-family: var(--font-heading);
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.plan__lead {
+  margin-bottom: var(--space-m);
+}
+
+.plan__details div {
+  display: flex;
+  gap: var(--space-m);
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--color-bg-sub);
+}
+
+.plan__details dt {
+  flex-shrink: 0;
+  width: 6em;
+  font-weight: 700;
+}
+
+.plan__note {
+  margin-top: var(--space-m);
+  font-size: 14px;
+  color: var(--color-text-sub);
+}
+
+.plan__btn {
+  margin-top: auto; /* ボタンをカードの一番下にそろえる */
+  width: 100%;
+}
+
+/* ボタンのすぐ上の要素に余白をつけて、ボタンとの間を最低限あける */
+.plan > :nth-last-child(2) {
+  margin-bottom: var(--space-l);
+}
+
+/* =========================================
+   12. 店舗情報・アクセス
+   ========================================= */
+.access {
+  display: grid;
+  gap: var(--space-l);
+}
+
+.access__info div {
+  display: flex;
+  gap: var(--space-m);
+  padding: var(--space-m) 0;
+  border-bottom: 1px solid var(--color-bg-sub);
+}
+
+.access__info dt {
+  flex-shrink: 0;
+  width: 5em;
+  font-weight: 700;
+}
+
+.access__info small {
+  display: block;
+  font-size: 13px;
+  color: var(--color-text-sub);
+}
+
+.access__map iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border: 0;
+  border-radius: 12px;
+}
+
+.access__map-note {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--color-text-sub);
+}
+
+/* =========================================
+   13. お問い合わせフォーム
+   ========================================= */
+[hidden] {
+  display: none !important;
+}
+
+.section__inner--narrow {
+  max-width: 680px;
+}
+
+.contact__lead {
+  margin-bottom: var(--space-m);
+}
+
+/* 予約確定ではない注意書き */
+.contact__notice {
+  margin-bottom: var(--space-l);
+  padding: var(--space-m);
+  border-left: 4px solid var(--color-accent);
+  border-radius: 4px;
+  background-color: var(--color-bg);
+  font-size: 14px;
+}
+
+.contact__notice strong {
+  display: block;
+}
+
+.form {
+  display: grid;
+  gap: var(--space-l);
+}
+
+.form__fieldset {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.form__label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  margin-bottom: var(--space-s);
+  padding: 0;
+  font-weight: 700;
+}
+
+.form__badge {
+  padding: 0 8px;
+  border-radius: 4px;
+  background-color: var(--color-accent);
+  color: var(--color-white);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.form__badge--optional {
+  background-color: var(--color-bg-sub);
+  color: var(--color-text-sub);
+}
+
+.form__input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid #c9bfb1;
+  border-radius: 8px;
+  background-color: var(--color-surface);
+  font: inherit;
+  font-size: 16px; /* 16px未満だとiPhoneで入力時に画面が拡大される */
+  color: inherit;
+}
+
+.form__textarea {
+  resize: vertical;
+}
+
+.form__input:focus {
+  border-color: var(--color-accent);
+}
+
+/* エラーのある項目は赤い枠にする */
+.form__input[aria-invalid="true"] {
+  border-color: #b3261e;
+}
+
+.form__radios {
+  display: grid;
+  gap: var(--space-s);
+}
+
+.form__radio {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1px solid #c9bfb1;
+  border-radius: 8px;
+  background-color: var(--color-surface);
+  cursor: pointer;
+}
+
+.form__radio input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--color-accent);
+}
+
+/* 選ばれている選択肢は枠を深緑に */
+.form__radio:has(input:checked) {
+  border-color: var(--color-accent);
+  background-color: #f1f4ef;
+}
+
+.form__hint {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--color-text-sub);
+}
+
+.form__error {
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #b3261e;
+}
+
+.form__error:empty {
+  display: none;
+}
+
+.form__privacy {
+  font-size: 13px;
+  color: var(--color-text-sub);
+}
+
+.form__submit {
+  justify-self: center;
+  width: 100%;
+  max-width: 320px;
+  border: none;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.form-complete {
+  padding: var(--space-l);
+  border-radius: 12px;
+  background-color: var(--color-bg);
+  text-align: center;
+}
+
+.form-complete__title {
+  margin-bottom: var(--space-s);
+  font-family: var(--font-heading);
+  font-size: 20px;
+}
+
+.form-complete__demo {
+  margin-top: var(--space-s);
+  font-size: 13px;
+  color: var(--color-text-sub);
+}
+
+/* =========================================
+   14. フッター
+   ========================================= */
+.footer {
+  padding: var(--space-xl) var(--space-m) var(--space-l);
+  background-color: var(--color-text);
+  color: var(--color-bg);
+  text-align: center;
+  font-size: 14px;
+}
+
+.footer__logo {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  letter-spacing: 0.08em;
+}
+
+.footer__sns {
+  display: inline-block;
+  margin-top: var(--space-m);
+  padding: var(--space-s) 0;
+}
+
+.footer__note {
+  margin-top: var(--space-m);
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.footer__copy {
+  margin-top: var(--space-m);
+  opacity: 0.8;
+}
+
+/* =========================================
+   15. スマホ用の固定ボタン
+   ========================================= */
+.fixed-cta {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 90;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-s);
+  padding: var(--space-s) var(--space-m) calc(var(--space-s) + env(safe-area-inset-bottom));
+  background-color: rgba(247, 243, 236, 0.95);
+  border-top: 1px solid var(--color-bg-sub);
+}
+
+.fixed-cta__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  border: 1px solid var(--color-accent);
+  border-radius: 999px;
+  color: var(--color-accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.fixed-cta__btn--primary {
+  background-color: var(--color-accent);
+  color: var(--color-white);
+}
+
+/* 固定ボタンにフッターが隠れないよう、下に余白をとる */
+body {
+  padding-bottom: calc(72px + env(safe-area-inset-bottom)); /* iPhoneの下のバー分も足す */
+}
+
+/* =========================================
+   16. タブレット・PC（768px以上）
+   ========================================= */
+@media (min-width: 768px) {
+  .header__menu-btn {
+    display: none;
+  }
+
+  .nav {
+    display: block;
+    position: static;
+    background: none;
+    border: none;
+  }
+
+  .nav__list {
+    display: flex;
+    gap: var(--space-s);
+  }
+
+  .nav__list a {
+    padding: var(--space-s) 12px;
+    border: none;
+    font-size: 14px;
+  }
+
+  .hero {
+    height: 80vh;
+  }
+
+  /* PCは文字が左側に来るので、左から右へのグラデーションも重ねる */
+  .hero::after {
+    background:
+      linear-gradient(to right, rgba(40, 30, 25, 0.45), rgba(40, 30, 25, 0) 55%),
+      linear-gradient(to top, rgba(40, 30, 25, 0.55), rgba(40, 30, 25, 0) 60%);
+  }
+
+  .hero__content {
+    left: 8%;
+    bottom: 96px;
+  }
+
+  .hero__catch {
+    font-size: 40px;
+  }
+
+  .info-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-l);
+    max-width: 760px;
+    margin: -48px auto 0;
+    padding: var(--space-l) 40px;
+    text-align: left;
+  }
+
+  .info-bar__list {
+    grid-template-columns: repeat(2, auto);
+    gap: var(--space-l);
+    margin-bottom: 0;
+  }
+
+  .section {
+    padding: 96px var(--space-l);
+  }
+
+  .section-title {
+    margin-bottom: var(--space-xl);
+    font-size: 30px;
+  }
+
+  /* こだわり：写真と文章を横並びにし、2つ目は左右を入れ替える */
+  .concept__item {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: var(--space-xl);
+  }
+
+  .concept__item:nth-child(even) .concept__img {
+    order: 2;
+  }
+
+  .concept__body {
+    margin-top: 0;
+  }
+
+  .concept__title {
+    font-size: 24px;
+  }
+
+  /* おすすめメニュー：写真と文章を横並び */
+  .menu-pick {
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+  }
+
+  .menu-pick__img {
+    height: 100%;
+  }
+
+  .menu-pick__body {
+    padding: var(--space-l) 40px;
+  }
+
+  /* メニュー：2列に並べる */
+  .menu {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xl) 80px;
+  }
+
+  /* 店内の様子：写真は4列、特徴は2列 */
+  .space__gallery {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-m);
+  }
+
+  .space__features {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-m);
+  }
+
+  /* テイクアウト・貸切：2枚のカードを横並び */
+  .plans {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .plan {
+    padding: 40px;
+  }
+
+  /* アクセス：情報と地図を横並び */
+  .access {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xl);
+    align-items: start;
+  }
+
+  /* フォーム：種別の選択肢を横並び */
+  .form__radios {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* PCでは固定ボタンを出さない */
+  .fixed-cta {
+    display: none;
+  }
+
+  body {
+    padding-bottom: 0;
+  }
+}
